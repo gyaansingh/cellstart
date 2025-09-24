@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CellStart — Smart Battery & Repair Solutions</title>
+<style>
+  :root{
+    --bg:#0f172a; --accent:#00c2a8; --muted:#94a3b8; --card:#ffffff; --glass: rgba(255,255,255,0.06);
+    --radius:14px; --glass-2: rgba(255,255,255,0.03);
+    --max:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#0b1220;
+    background: linear-gradient(180deg,#f8fafc, #eef2ff 60%);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+  header{background:linear-gradient(90deg,var(--bg), #0b1220); color:white; padding:18px 0; position:sticky; top:0; z-index:40; box-shadow:0 6px 20px rgba(2,6,23,0.15)}
+  .nav-inner{max-width:var(--max); margin:0 auto; display:flex; align-items:center; gap:18px; padding:0 20px; justify-content:space-between}
+  .brand{display:flex; align-items:center; gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent), #7ef0d8);
+    display:grid;place-items:center;color:var(--bg); font-weight:800; font-size:18px;
+    box-shadow:0 6px 20px rgba(2,6,23,0.25);
+  }
+  nav a{color:rgba(255,255,255,0.88); text-decoration:none; margin-left:12px; font-weight:600}
+  .container{max-width:var(--max);margin:0 auto;padding:48px 20px}
+  .hero{
+    display:grid;grid-template-columns:1fr;gap:24px;align-items:center;
+    padding:48px 0;
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+  h1{font-size: clamp(1.6rem, 2.6vw, 2.6rem); margin:0 0 8px; color:#061226}
+  p.lead{color:var(--muted); margin:0 0 18px}
+  .cta-row{display:flex;gap:12px;align-items:center}
+  .btn{background:var(--accent); color:var(--bg); padding:12px 16px; border-radius:10px; font-weight:700; border:0; cursor:pointer; box-shadow:0 8px 30px rgba(0,194,168,0.18)}
+  .btn.ghost{background:transparent;color:#0b1220;border:1px solid rgba(11,18,32,0.06)}
+  .hero-card{background:linear-gradient(180deg,white, #fbfdff); border-radius:16px; padding:18px; box-shadow:0 10px 30px rgba(2,6,23,0.06)}
+  .specs{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+  .spec{background:var(--glass); padding:10px 12px;border-radius:12px;color:#fff; font-weight:600; backdrop-filter: blur(6px);}
+  /* Features */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+  .fcard{background:white;border-radius:12px;padding:18px;box-shadow:0 8px 26px rgba(2,6,23,0.06)}
+  .fcard h4{margin:0 0 8px}
+  /* Custom Section 1: Battery Health Checker */
+  .checker{background:linear-gradient(180deg,#ffffff,#f7fffb);padding:22px;border-radius:14px;box-shadow:0 12px 40px rgba(2,6,23,0.06)}
+  .checker-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:center}
+  .input-row{display:flex;flex-direction:column;gap:10px}
+  input[type="number"]{padding:10px;border-radius:10px;border:1px solid #e7eef0; width:100%}
+  .result{background:var(--glass-2); border-radius:12px;padding:14px; text-align:center}
+  .score{font-size:32px;font-weight:800;margin:6px 0}
+  /* Custom Section 2: Plans */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+  .plan{background:white;border-radius:14px;padding:18px;border:1px solid #eef3f8}
+  .plan h4{margin:0 0 6px}
+  .plan .price{font-size:20px;font-weight:800;color:var(--accent); margin-top:8px}
+  .plan ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+  /* Other sections */
+  .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .testimonial{background:white;padding:14px;border-radius:12px;box-shadow:0 8px 20px rgba(2,6,23,0.04)}
+  footer{padding:28px 0;color:var(--muted); text-align:center}
+  /* Responsive */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .checker-grid{grid-template-columns:1fr}
+    .testimonials{grid-template-columns:1fr}
+    header .nav-inner{flex-direction:row}
+  }
+  /* small flourish */
+  .muted{color:var(--muted)}
+  .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#e6fff4,#f0fffb);font-weight:700;color:#024b3a}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div>
+        <div style="font-weight:800;letter-spacing:0.2px">CellStart</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px">Smart battery care & repair</div>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+<img src="Slide 4 Logo 1.png" height="auto" width="100px">
+
+      <a href="#features">Features</a>
+      <a href="#checker">Health Check</a>
+      <a href="#plans">Plans</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="tag">Launched 2025</div>
+        <h1>Bring back the power — smart battery care for every phone</h1>
+        <p class="lead">CellStart extends battery life, offers fast diagnosis and certified repairs, and protects your device with tailored plans. Save money, waste less, and get back to what matters.</p>
+
+
+        <div class="cta-row">
+          <button class="btn" onclick="document.getElementById('checker').scrollIntoView({behavior:'smooth'})">Check Battery Health</button>
+          <button class="btn ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Talk to Sales</button>
+        </div>
+
+        <div class="specs" aria-hidden="true" style="margin-top:18px">
+          <div class="spec">30-min diagnosis</div>
+          <div class="spec">Certified technicians</div>
+          <div class="spec">Eco recycling</div>
+        </div>
+
+        <div class="features" id="features" style="margin-top:20px">
+          <div class="fcard">
+            <h4>Smart Diagnostics</h4>
+            <p class="muted">On-device checks and live cloud reports to find battery stress points and charging inefficiencies.</p>
+          </div>
+          <div class="fcard">
+            <h4>Genuine Parts</h4>
+            <p class="muted">Original batteries and components with warranty and fast replacement service.</p>
+          </div>
+          <div class="fcard">
+            <h4>Sustainability</h4>
+            <p class="muted">Device recycling & battery refurbishment programs to reduce e-waste.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-card" aria-hidden="false">
+          <h3 style="margin:0 0 6px">Quick Snapshot</h3>
+          <p class="muted" style="margin-bottom:12px">See where your device stands and which plan suits you.</p>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="flex:1">
+              <div style="font-size:12px;color:var(--muted)">Avg. battery health (all users)</div>
+              <div style="font-weight:800;font-size:22px;margin-top:6px">78% <span style="color:var(--muted);font-weight:600;font-size:12px">— moderate wear</span></div>
+              <div style="height:8px;background:#e6f2ef;border-radius:8px;margin-top:10px;overflow:hidden">
+                <div style="width:78%;height:100%;background:linear-gradient(90deg,var(--accent),#2fd7b6)"></div>
+              </div>
+            </div>
+            <div style="width:72px;text-align:center">
+              <div style="font-size:11px;color:var(--muted)">Certified</div>
+              <div style="background:linear-gradient(90deg,#fff,#f7fff7);border-radius:12px;padding:8px;margin-top:8px;box-shadow:0 8px 20px rgba(2,6,23,0.06)">
+                <div style="font-weight:800;color:var(--accent)">A+</div>
+                <div style="font-size:12px;color:var(--muted)">Tech</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM SECTION 1: Battery Health Checker -->
+  <section id="checker" style="margin-top:10px">
+    <div class="checker">
+      <h3>Battery Health Checker</h3>
+      <p class="muted">Estimate your battery health and get immediate, practical recommendations.</p>
+      <div class="checker-grid" role="region" aria-label="Battery health checker">
+        <div class="input-row" style="padding-right:10px">
+          <label for="percent">Current battery charge (%)</label>
+          <input id="percent" type="number" min="0" max="100" value="72" />
+          <label for="cycles">Approx. charge cycles (times charged)</label>
+          <input id="cycles" type="number" min="0" value="450" />
+          <label for="age">Phone age (months)</label>
+          <input id="age" type="number" min="0" value="28" />
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="runCheck()">Run Check</button>
+            <button class="btn ghost" onclick="resetChecker()">Reset</button>
+          </div>
+          <small class="muted">Note: This is an estimate. For precise diagnosis, book a certified check.</small>
+        </div>
+
+        <div>
+          <div class="result" id="resultCard">
+            <div class="muted">Estimated Health</div>
+            <div class="score" id="score">—</div>
+            <div id="recommendation" class="muted">Enter values and run the check to get recommendations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM SECTION 2: Repair & Protection Plans -->
+  <section id="plans" style="margin-top:24px">
+    <h3>Repair & Protection Plans</h3>
+    <p class="muted">Simple plans for everyday users and power users — choose what fits your device lifecycle.</p>
+    <div class="plans" role="list">
+      <div class="plan" role="article">
+        <h4>Start</h4>
+        <div class="price">₹249 / yr</div>
+        <ul>
+          <li>1 free diagnostics / year</li>
+          <li>10% off repairs</li>
+          <li>Battery recycling credit</li>
+        </ul>
+        <div style="margin-top:12px"><button class="btn">Choose Start</button></div>
+      </div>
+
+      <div class="plan" role="article" aria-label="Most popular">
+        <h4>Protect</h4>
+        <div class="price">₹699 / yr</div>
+        <ul>
+          <li>Priority repairs (48h)</li>
+          <li>1 battery replacement (50% off)</li>
+          <li>2 device checks / yr</li>
+        </ul>
+        <div style="margin-top:12px"><button class="btn">Choose Protect</button></div>
+      </div>
+
+      <div class="plan" role="article">
+        <h4>Ultimate</h4>
+        <div class="price">₹1299 / yr</div>
+        <ul>
+          <li>Free battery replacement (1x)</li>
+          <li>Accidental damage cover</li>
+          <li>Extended 2-year warranty</li>
+        </ul>
+        <div style="margin-top:12px"><button class="btn">Choose Ultimate</button></div>
+      </div>
+    </div>
+ <div class="plan" role="article">
+<h4>chrono nad+</h4>
+<div class="price">₹1299 / yr</div>
+<ul>
+<li>good to use</li>
+<li>protect DNA</li>
+<li>boost longe vity</li>
+<li>cellular support</li>
+
+</ul>
+<img src="Slide 4 Product .png" width="100px" alt="Product Image">
+<img src="Slide 7 Infographic .png" alt="Infographic Image" style="width: 100%; height: auto; max-width: 600px;">
+
+<div style="margin-top:12px"><button class="btn">Choose Ultimate</button></div>
+</div>
+
+  </section>
+
+  <!-- extras -->
+  <section style="margin-top:24px">
+    <h3>What users say</h3>
+    <div class="testimonials">
+      <div class="testimonial">
+        <strong>Rina P.</strong>
+        <p class="muted">"CellStart diagnosed my old phone and helped me avoid an expensive replacement — phone feels new!"</p>
+      </div>
+      <div class="testimonial">
+        <strong>Vikram S.</strong>
+        <p class="muted">"Quick turnaround and genuine parts — will use again for my other devices."</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-top:24px">
+    <h3>Get in touch</h3>
+    <form id="contact-form" style="max-width:640px;display:grid;gap:8px;margin-top:10px">
+      <input id="name" placeholder="Your name" required>
+      <input id="email" type="email" placeholder="Email address" required>
+      <textarea id="message" placeholder="How can we help?" rows="4"></textarea>
+      <div style="display:flex;gap:10px">
+        <button type="submit" class="btn">Send message</button>
+        <button type="button" class="btn ghost" onclick="alert('Phone: +91 98765 43210')">Call us</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div style="max-width:var(--max);margin:0 auto;padding:12px 20px">
+    <small>&copy; <span id="year"></span> CellStart · Designed for internship assignment · Privacy · Terms</small>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function runCheck(){
+    const pct = Number(document.getElementById('percent').value) || 0;
+    const cycles = Number(document.getElementById('cycles').value) || 0;
+    const age = Number(document.getElementById('age').value) || 0;
+
+    // Simple formula (custom logic): start at 100 and subtract factors
+    let score = 100;
+    // battery charge doesn't affect health much; use cycles & age primarily
+    score -= Math.min(40, Math.floor(cycles / 20)); // every 20 cycles reduce up to 40
+    score -= Math.min(40, Math.floor(age / 3)); // every 3 months reduce up to 40
+    // if current charge is frequently low (<20) penalize slightly
+    if(pct < 20) score -= 8;
+    if(score < 10) score = 10;
+    if(score > 100) score = 100;
+
+    // Build recommendation
+    let rec = "";
+    if(score >= 80){
+      rec = "Battery healthy. Keep using — enable optimized charging and avoid deep discharges.";
+    } else if(score >= 60){
+      rec = "Moderate wear. Consider battery-saving habits and schedule a diagnostics check.";
+    } else if(score >= 40){
+      rec = "Significant wear. We recommend visiting a CellStart center for inspection; a replacement may be advised.";
+    } else {
+      rec = "High deterioration. Book an urgent battery replacement or speak to our technicians.";
+    }
+
+    // small tips based on values
+    const tips = [];
+    if(cycles > 400) tips.push("High cycle count — avoid frequent full discharges.");
+    if(age > 24) tips.push("Device older than 2 years — consider replacement options.");
+    if(pct < 20) tips.push("Avoid running battery below 20% regularly.");
+
+    document.getElementById('score').textContent = Math.round(score) + "%";
+    document.getElementById('recommendation').textContent = rec + (tips.length ? " Tips: " + tips.join(" ") : "");
+  }
+
+  function resetChecker(){
+    document.getElementById('percent').value = 80;
+    document.getElementById('cycles').value = 350;
+    document.getElementById('age').value = 18;
+    document.getElementById('score').textContent = "—";
+    document.getElementById('recommendation').textContent = "Enter values and run the check to get recommendations.";
+  }
+
+  // contact form demo action
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value || "Friend";
+    alert(`Thanks, ${name}! We received your message — we'll be in touch soon.`);
+    this.reset();
+  });
+
+  // small animation: reveal score with hover
+  document.querySelectorAll('.plan button').forEach(b => {
+    b.addEventListener('click', ()=>{ alert('Plan selection demo — in a real site this would start checkout.');});
+  });
+</script>
+</body>
+</html>
